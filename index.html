@@ -18,6 +18,7 @@
       <a href="#menu">Menu</a>
       <a href="#daily-special">Daily Special</a>
       <a href="#testimonials">Testimonials</a>
+      <a href="#reservation">Reservasi</a>
       <a href="#hours">Hours</a>
     </div>
   </nav>
@@ -119,6 +120,26 @@
     </div>
   </section>
 
+  <section class="reservation" id="reservation">
+    <h2>Reservasi Meja</h2>
+    <p>Pesan meja Anda sekarang untuk pengalaman bersantap yang lebih nyaman.</p>
+    <form class="reservation-form" id="reservation-form">
+      <input type="text" id="res-name" placeholder="Nama Lengkap" required>
+      <input type="tel" id="res-phone" placeholder="Nomor WhatsApp" required>
+      <input type="date" id="res-date" required>
+      <input type="time" id="res-time" required>
+      <select id="res-guests" class="full-width" required>
+        <option value="" disabled selected>Jumlah Orang</option>
+        <option value="1">1 Orang</option>
+        <option value="2">2 Orang</option>
+        <option value="3">3 Orang</option>
+        <option value="4">4 Orang</option>
+        <option value="5+">5+ Orang</option>
+      </select>
+      <button type="submit" class="full-width">Pesan Meja</button>
+    </form>
+  </section>
+
   <section class="hours" id="hours">
     <h2>Jam Operasional</h2>
     <p id="status-indicator">🟢 Buka Sekarang</p>
@@ -168,6 +189,11 @@
   <a href="https://wa.me/628124567890" target="_blank" class="whatsapp-btn">
     💬 Order via Whatsapp
   </a>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <img src="" id="lightbox-img" alt="Menu Image">
+  </div>
 
   <script src="script.js"></script>
 </body>

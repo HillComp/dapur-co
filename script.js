@@ -116,6 +116,18 @@ const jamSekarang = now.getHours();
         });
     }
 
+    // Event Delegation untuk Lightbox
+    menuGrid.addEventListener('click', (e) => {
+        if (e.target.tagName === 'IMG') {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            if (lightbox && lightboxImg) {
+                lightboxImg.src = e.target.src;
+                lightbox.classList.add('active');
+            }
+        }
+    });
+
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
             filterButtons.forEach(btn => btn.classList.remove('active'));
@@ -203,7 +215,60 @@ const jamSekarang = now.getHours();
 })();
 
 /* =========================================================
-   5. HAMBURGER MENU (mobile)
+   5. LIGHTBOX LOGIC (Close)
+   ========================================================= */
+(function initLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    if (!lightbox || !closeBtn) return;
+
+    closeBtn.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            lightbox.classList.remove('active');
+        }
+    });
+})();
+
+/* =========================================================
+   6. RESERVASI MEJA (WhatsApp)
+   ========================================================= */
+(function initReservation() {
+    const form = document.getElementById('reservation-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('res-name').value;
+        const phone = document.getElementById('res-phone').value;
+        const date = document.getElementById('res-date').value;
+        const time = document.getElementById('res-time').value;
+        const guests = document.getElementById('res-guests').value;
+
+        // Format pesan WhatsApp
+        const waNumber = '628124567890'; // Ganti dengan nomor WA resto beneran
+        const message = `Halo Dapur Co., saya ingin reservasi meja:%0A%0A` +
+                        `*Nama:* ${name}%0A` +
+                        `*No. HP:* ${phone}%0A` +
+                        `*Tanggal:* ${date}%0A` +
+                        `*Jam:* ${time}%0A` +
+                        `*Jumlah Orang:* ${guests}%0A%0A` +
+                        `Mohon konfirmasinya. Terima kasih!`;
+
+        const waUrl = `https://wa.me/${waNumber}?text=${message}`;
+        window.open(waUrl, '_blank');
+        
+        form.reset();
+    });
+})();
+
+/* =========================================================
+   7. HAMBURGER MENU (mobile)
    ========================================================= */
 (function initHamburger() {
     const hamburger = document.getElementById('hamburger');
@@ -229,3 +294,28 @@ const jamSekarang = now.getHours();
         navLinks.classList.remove('active');
     });
 })();
+
+/* =========================================================
+   SETUP STICKY NAVBAR & SCROLL REVEAL (Dapur Co)
+   ========================================================= */
+// Sticky Navbar Effect
+const navbar = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// Scroll Reveal Animation
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target); 
+        }
+    });
+}, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
